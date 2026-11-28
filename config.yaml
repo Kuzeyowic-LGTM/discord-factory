@@ -1,0 +1,98 @@
+account:
+  count: 1
+  password_length: 18
+  birth_date: "1998-04-12"
+  concurrency: 1
+  dry_run: false
+  post_register_idle_sec: [600, 1800]
+  first_day_max_joins: 3
+  enable_totp: true
+  pacing_sec: [720, 900]
+
+email:
+  provider_order: [mailtm, one_sec_mail, imap]
+  domain_allowlist: []
+  domain_denylist: [mailinator.com, guerrillamail.com]
+  poll_interval_sec: 10
+  poll_timeout_sec: 900
+  min_inbox_lifetime_sec: 900
+  resend_limit: 2
+  domain_scoring: true
+  dbl_check: true
+  min_soa_age_days: 30
+  bad_tlds: [xyz, top, tk, cf, gq, ml]
+  on_domain_rejected: rotate_domain
+
+names:
+  provider: steam
+  min_pool_size: 20
+  slug:
+    lowercase: true
+    strip_emoji: true
+    separator: "_"
+    collapse_repeats: true
+    trim_separators: true
+  length: [3, 20]
+  numeric_suffix_range: [10, 99]
+  numeric_retry_limit: 10
+  reserved_extra: [everyone, here, "system message", discord]
+  suggestions_rps: 0.5
+
+captcha:
+  order: [bypass, accessibility, local_vision, paid_api]
+  enterprise: true
+  token_ttl_sec: 110
+  on_invalid_response: resolve_again
+  layer_timeout_sec: 45
+  accessibility_budget_sec: 20
+  invisible_wait_sec: 8
+  post_layer_verify_sec: 5
+  grid_detect: dynamic
+  ollama:
+    host: http://127.0.0.1:11434
+    model: qwen2.5-vl
+    retries: 1
+  paid_api:
+    provider: capsolver
+    key_env: CAPSOLVER_KEY
+
+proxy:
+  required: false
+  list: []
+  format: "scheme://user:pass@host:port"
+  health_check_url: https://api.ipify.org
+  health_interval_sec: 120
+  max_fail_count: 3
+  cooldown_sec: 900
+  max_concurrent_per_proxy: 1
+
+browser:
+  user_data_dir: /home/ruzgarkuzey/.discord-factory/profiles
+  headless: true
+  locale: tr-TR
+  timezone: Europe/Istanbul
+  viewport: [[1280, 800], [1366, 768], [1440, 900]]
+  delay_ms: [30, 90]
+  step_jitter_sec: [1, 4]
+
+discord:
+  api_version: 9
+  register_url: https://discord.com/register
+  fingerprint_endpoint: /api/v9/auth/fingerprint
+  location_metadata_first: true
+  super_properties_ttl_sec: 21600
+  invite_preflight: true
+  min_verification_level_for_new_account: 2
+  token_validate: true
+
+servers:
+  warmup_invites: [discord-developers, python, javascript]
+  warmup_count: [2, 3]
+  target_invite: https://discord.gg/STcapymEY2
+  delay_between_sec: [20, 40]
+  join_captcha_retry: 1
+
+output:
+  json_path: hesaplar.json
+  txt_path: hesaplar.txt
+  mask_tokens: true
